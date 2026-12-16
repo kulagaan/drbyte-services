@@ -677,32 +677,25 @@ document.getElementById('categories').addEventListener('click', e => {
 });
 
 // Запускаем исходную последовательность сразу после разбора HTML,
-const title = document.querySelector('.title');
+window.addEventListener('message', function(event) {
+  if (event.origin !== 'https://dr.byte.tilda.ws') return;
+  if (event.data?.type !== 'drbyte-services-start') return;
 
-const animationObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      title.classList.add('is-visible');
+  const title = document.querySelector('.title');
+  const card = document.querySelector('.card-animate');
 
-      setTimeout(() => {
-        document.querySelector('.card-animate').classList.add('is-visible');
-      }, 400);
+  if (!title || !card || title.classList.contains('is-visible')) return;
 
-      setTimeout(() => {
-        renderServices('display');
-      }, 500);
+  title.classList.add('is-visible');
 
-      observer.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.1,
-  rootMargin: '0px 0px -100px 0px'
+  setTimeout(() => {
+    card.classList.add('is-visible');
+  }, 400);
+
+  setTimeout(() => {
+    renderServices('display');
+  }, 500);
 });
-
-if (title) {
-  animationObserver.observe(title);
-}
 </script>
 
 <script>
