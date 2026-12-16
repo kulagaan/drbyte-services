@@ -678,15 +678,31 @@ document.getElementById('categories').addEventListener('click', e => {
 
 // Запускаем исходную последовательность сразу после разбора HTML,
 // не ожидая загрузки всех внешних ресурсов iframe.
-document.querySelector('.title').classList.add('is-visible');
+const section = document.querySelector('.section-wrap');
 
-setTimeout(() => {
-  document.querySelector('.card-animate').classList.add('is-visible');
-}, 400);
+const animationObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelector('.title').classList.add('is-visible');
 
-setTimeout(() => {
-  renderServices('display');
-}, 500);
+      setTimeout(() => {
+        document.querySelector('.card-animate').classList.add('is-visible');
+      }, 400);
+
+      setTimeout(() => {
+        renderServices('display');
+      }, 500);
+
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+if (section) {
+  animationObserver.observe(section);
+}
 </script>
 
 <script>
