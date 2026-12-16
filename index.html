@@ -677,13 +677,12 @@ document.getElementById('categories').addEventListener('click', e => {
 });
 
 // Запускаем исходную последовательность сразу после разбора HTML,
-// не ожидая загрузки всех внешних ресурсов iframe.
-const section = document.querySelector('.section-wrap');
+const title = document.querySelector('.title');
 
 const animationObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      document.querySelector('.title').classList.add('is-visible');
+      title.classList.add('is-visible');
 
       setTimeout(() => {
         document.querySelector('.card-animate').classList.add('is-visible');
@@ -697,11 +696,12 @@ const animationObserver = new IntersectionObserver((entries, observer) => {
     }
   });
 }, {
-  threshold: 0.15
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
 });
 
-if (section) {
-  animationObserver.observe(section);
+if (title) {
+  animationObserver.observe(title);
 }
 </script>
 
