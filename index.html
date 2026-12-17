@@ -689,19 +689,19 @@ window.addEventListener('message', function(event) {
 });
 </script>
 
+
 <script>
-/* Передаём фактическую высоту содержимого родительской странице Tilda.
-   Визуальные стили, размеры и исходные задержки анимаций не меняются. */
 (function () {
   function sendHeight() {
     var wrap = document.querySelector('.section-wrap');
     if (!wrap) return;
 
-    var height = Math.ceil(
-      wrap.getBoundingClientRect().bottom +
-      window.scrollY +
-      40
-    );
+    var bottom = wrap.getBoundingClientRect().bottom + window.scrollY;
+    var paddingBottom = parseFloat(
+      getComputedStyle(document.body).paddingBottom
+    ) || 0;
+
+    var height = Math.ceil(bottom + paddingBottom);
 
     window.parent.postMessage({
       type: 'drbyte-services-height',
@@ -709,36 +709,33 @@ window.addEventListener('message', function(event) {
     }, '*');
   }
 
-  window.addEventListener('load', sendHeight);
-  window.addEventListener('resize', sendHeight);
-
-  if (window.ResizeObserver) {
-    var observer = new ResizeObserver(sendHeight);
-    var wrap = document.querySelector('.section-wrap');
-    if (wrap) observer.observe(wrap);
-  }
-
-  var target = document.getElementById('servicesList');
-
-  if (target && window.MutationObserver) {
-    new MutationObserver(function () {
+  function updateHeight() {
+    requestAnimationFrame(function () {
       requestAnimationFrame(sendHeight);
-    }).observe(target, {
-      childList: true,
-      subtree: true,
-      attributes: true
     });
   }
 
-  setTimeout(sendHeight, 100);
-  setTimeout(sendHeight, 600);
-  setTimeout(sendHeight, 1200);
-})();
+  window.addEventListener('load', updateHeight);
+  window.addEventListener('resize', updateHeight);
 
-  /* Несколько контрольных отправок после исходной анимации загрузки. */
-  setTimeout(sendHeight, 100);
-  setTimeout(sendHeight, 600);
-  setTimeout(sendHeight, 1200);
+  var wrap = document.querySelector('.section-wrap');
+
+  if (wrap && window.ResizeObserver) {
+    new ResizeObserver(updateHeight).observe(wrap);
+  }
+
+  var list = document.getElementById('servicesList');
+
+  if (list && window.MutationObserver) {
+    new MutationObserver(updateHeight).observe(list, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  setTimeout(updateHeight, 100);
+  setTimeout(updateHeight, 600);
+  setTimeout(updateHeight, 1200);
 })();
 </script>
 
