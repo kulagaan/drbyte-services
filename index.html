@@ -694,10 +694,15 @@ window.addEventListener('message', function(event) {
    Визуальные стили, размеры и исходные задержки анимаций не меняются. */
 (function () {
   function sendHeight() {
-    var height = Math.max(
-      document.documentElement.scrollHeight,
-      document.body ? document.body.scrollHeight : 0
+    var wrap = document.querySelector('.section-wrap');
+    if (!wrap) return;
+
+    var height = Math.ceil(
+      wrap.getBoundingClientRect().bottom +
+      window.scrollY +
+      40
     );
+
     window.parent.postMessage({
       type: 'drbyte-services-height',
       height: height
@@ -709,18 +714,26 @@ window.addEventListener('message', function(event) {
 
   if (window.ResizeObserver) {
     var observer = new ResizeObserver(sendHeight);
-    observer.observe(document.documentElement);
-    if (document.body) observer.observe(document.body);
+    var wrap = document.querySelector('.section-wrap');
+    if (wrap) observer.observe(wrap);
   }
 
   var target = document.getElementById('servicesList');
+
   if (target && window.MutationObserver) {
-    new MutationObserver(sendHeight).observe(target, {
+    new MutationObserver(function () {
+      requestAnimationFrame(sendHeight);
+    }).observe(target, {
       childList: true,
       subtree: true,
       attributes: true
     });
   }
+
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 600);
+  setTimeout(sendHeight, 1200);
+})();
 
   /* Несколько контрольных отправок после исходной анимации загрузки. */
   setTimeout(sendHeight, 100);
