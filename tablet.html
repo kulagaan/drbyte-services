@@ -692,9 +692,12 @@ window.addEventListener('message', function(event) {
   }, 400);
 
   setTimeout(() => {
-    renderServices('display');
-  }, 500);
-});
+  renderServices('display');
+
+  setTimeout(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, 250);
+}, 500);
 </script>
 
 
