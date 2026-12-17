@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr.Byte — Ремонт планшетов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Over+the+Rainbow&display=swap" rel="stylesheet" />
+<style>
+  html, body, button, input, textarea, select {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: transparent;
+    font-family: 'Raleway', sans-serif;
+    min-height: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .section-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-shrink: 0;
+  }
+
+  /* Title */
+  .section-title {
+    margin-bottom: 32px;
+    white-space: nowrap;
+    padding-left: 2px;
+  }
+  .section-title .brand {
+    font-family: 'Denistina', cursive;
+    font-size: 82px;
+    color: #a5052f;
+    display: inline;
+  }
+  .section-title .subtitle {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 46px;
+    color: #2e266d;
+    display: inline;
+    margin-left: 10px;
+  }
+
+  /* Main card */
+  .card {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Header row */
+  .header-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .header-label {
+    background: rgba(253,253,255,0.9);
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 20px;
+    padding: 14px 28px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #2e266d;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(97,16,177,0.05), 0 6px 6px rgba(97,16,177,0.05), 0 13px 8px rgba(97,16,177,0.03);
+    white-space: nowrap;
+  }
+  .header-label:first-child {
+    width: 234px;
+    flex-shrink: 0;
+  }
+  .header-label.wide {
+    flex: 1;
+  }
+
+  /* Body row */
+  .body-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  /* Categories column */
+  .categories {
+    background: rgba(255,255,255,0.6);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 234px;
+    flex-shrink: 0;
+  }
+
+  .cat-btn {
+    background: rgba(253,253,255,0.9);
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 40px;
+    padding: 14px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: #2e266d;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(97,16,177,0.05), 0 6px 6px rgba(97,16,177,0.05), 0 13px 8px rgba(97,16,177,0.03);
+    transition: background 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.32s ease, border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    line-height: 1.3;
+    flex: 1;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cat-btn:hover:not(.active) {
+    background: rgba(242,242,251,0.9);
+    border: 1px solid rgba(46,38,109,0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(97,16,177,0.1), 0 13px 8px rgba(97,16,177,0.03);
+  }
+  .cat-btn.active {
+    background: #2e266d;
+    color: #fdfdff;
+    box-shadow: 0 4px 16px rgba(46,38,109,0.3), 0 13px 8px rgba(97,16,177,0.05);
+  }
+
+  /* Services column */
+  .services {
+    background: rgba(255,255,255,0.6);
+    border-radius: 20px;
+    padding: 16px;
+    flex: 1;
+    min-height: 0;
+    align-self: flex-start;
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .service-item {
+    background: rgba(253,253,255,0.9);
+    border-radius: 40px;
+    padding: 16px 36px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #a5052f;
+    box-shadow: 0 1px 3px rgba(97,16,177,0.05), 0 6px 6px rgba(97,16,177,0.05), 0 13px 8px rgba(97,16,177,0.03);
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeSlideIn 0.3s ease forwards;
+  }
+
+  @keyframes fadeSlideIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stagger delays */
+  .service-item:nth-child(1) { animation-delay: 0.03s; }
+  .service-item:nth-child(2) { animation-delay: 0.08s; }
+  .service-item:nth-child(3) { animation-delay: 0.13s; }
+  .service-item:nth-child(4) { animation-delay: 0.18s; }
+  .service-item:nth-child(5) { animation-delay: 0.23s; }
+  .service-item:nth-child(6) { animation-delay: 0.28s; }
+  .service-item:nth-child(7) { animation-delay: 0.33s; }
+  .service-item:nth-child(8) { animation-delay: 0.38s; }
+
+  @media (min-width: 960px) and (max-width: 1399.98px) {
+    .section-wrap {
+      width: 960px;
+      max-width: 960px;
+      min-width: 960px;
+    }
+    .card {
+      width: 950px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .section-wrap {
+      width: 1400px;
+      max-width: 1400px;
+      min-width: 1400px;
+    }
+    .card {
+      width: 1180px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 959.98px) {
+    body {
+      min-height: 0;
+    }
+    .section-wrap {
+      width: 640px;
+      max-width: 640px;
+      min-width: 640px;
+    }
+    .section-title.custom-title {
+      display: block;
+      margin-bottom: 36px;
+    }
+    .card {
+      width: 630px;
+      margin: 30px auto 0;
+    }
+    .custom-title .expert {
+      display: inline-block;
+      font-size: 62px !important;
+      margin-left: -230px
+    }
+    .custom-title .rest {
+      display: block;
+      font-size: 36px !important;
+      margin-top: -6px;
+      margin-left: 200px;
+    }
+    .header-label,
+    .cat-btn,
+    .service-item {
+      font-size: 18px !important;
+    }
+  }
+
+  @media (min-width: 480px) and (max-width: 639.98px) {
+    .section-wrap {
+      width: 480px;
+      max-width: 480px;
+      min-width: 480px;
+    }
+    .section-title.custom-title {
+      display: block;
+      margin-bottom: 36px;
+    }
+    .card {
+      width: 470px;
+      margin: 30px auto 0;
+      padding: 24px 25px;
+      gap: 0;
+    }
+    .custom-title .expert {
+      display: inline-block;
+      font-size: 58px !important;
+      margin-left: -160px;
+    }
+    .custom-title .rest {
+      display: block;
+      font-size: 32px !important;
+      margin-top: -2px;
+      margin-left: 130px;
+    }
+    .header-row {
+      display: block;
+    }
+    .header-label:first-child {
+      display: none;
+    }
+    .header-label.wide {
+      display: flex;
+      width: 420px;
+      height: 45px;
+      margin: 0 auto;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px !important;
+      flex: none;
+    }
+    .body-row {
+      display: block;
+      margin-top: 25px;
+    }
+    .categories {
+      width: 420px;
+      margin: 0 auto;
+      display: grid;
+      justify-content: center;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: 20px;
+      padding: 16px;
+      grid-template-columns: 185px 185px;
+      column-gap: 17px;
+      row-gap: 15px;
+    }
+    .cat-btn {
+      width: 185px;
+      height: 65px;
+      min-height: 65px;
+      padding: 10px 12px;
+      font-size: 18px !important;
+      line-height: 1.2;
+      flex: none;
+    }
+    .services {
+      width: 420px;
+      margin: 25px auto 0;
+      padding: 0;
+      background: transparent;
+      border-radius: 0;
+      min-height: 0;
+    }
+    .services-list {
+      gap: 15px;
+    }
+    .service-item {
+      width: 420px;
+      min-height: 50px;
+      padding: 12px 18px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 18px !important;
+      line-height: 1.2;
+    }
+  }
+
+  @media (max-width: 479.98px) {
+    .section-wrap {
+      width: 360px;
+      max-width: 360px;
+      min-width: 360px;
+    }
+    .section-title.custom-title {
+      display: block;
+      margin-bottom: 30px;
+    }
+    .card {
+      width: 350px;
+      margin: 30px auto 0;
+      padding: 20px 10px;
+      gap: 0;
+    }
+    .custom-title .expert {
+      display: inline-block;
+      font-size: 54px !important;
+      margin-left: -96px;
+    }
+    .custom-title .rest {
+      display: block;
+      font-size: 28px !important;
+      margin-top: 6px;
+      margin-left: 80px;
+    }
+    .header-row {
+      display: block;
+    }
+    .header-label:first-child {
+      display: none;
+    }
+    .header-label.wide {
+      display: flex;
+      width: 330px;
+      height: 40px;
+      margin: 0 auto;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px !important;
+      flex: none;
+    }
+    .body-row {
+      display: block;
+      margin-top: 25px;
+    }
+    .categories {
+      width: 330px;
+      margin: 0 auto;
+      padding: 10px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: 20px;
+      display: grid;
+      justify-content: center;
+      grid-template-columns: 150px 150px;
+      column-gap: 10px;
+      row-gap: 10px;
+    }
+    .cat-btn {
+      width: 150px;
+      height: 60px;
+      min-height: 60px;
+      padding: 8px 10px;
+      font-size: 16px !important;
+      line-height: 1.15;
+      flex: none;
+    }
+    .services {
+      width: 330px;
+      margin: 25px auto 0;
+      padding: 0;
+      background: transparent;
+      border-radius: 0;
+      min-height: 0;
+    }
+    .services-list {
+      gap: 10px;
+    }
+    .service-item {
+      width: 330px;
+      min-height: 50px;
+      padding: 10px 14px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 16px !important;
+      line-height: 1.15;
+    }
+  }
+
+  .custom-title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 19px;
+    text-align: center;
+  }
+  .custom-title .expert {
+    transform: translateY(14px);
+    font-family: 'Denistina', cursive;
+    font-size: 82px;
+    color: #a5052f;
+  }
+  .custom-title .rest {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 46px;
+    color: #2e266d;
+  }
+
+  .title {
+    opacity: 0;
+    transform: translateY(-40px);
+    transition:
+      transform 0.8s cubic-bezier(.32,.72,0,1),
+      opacity 0.8s ease;
+  }
+  .title.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-animate {
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(.32,.72,0,1);
+  }
+  .card-animate.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (max-width: 479.98px) {
+    html,
+    body {
+      height: auto !important;
+      min-height: 0 !important;
+    }
+    body {
+      display: block;
+    }
+  }
+</style>
+<link href="https://fonts.cdnfonts.com/css/denistina" rel="stylesheet" />
+</head>
+<body>
+
+<div class="section-wrap">
+  <div class="section-title custom-title title">
+    <span class="expert">Экспертный</span>
+    <span class="rest">сервис для техники</span>
+  </div>
+
+  <div class="card card-animate">
+    <div class="header-row">
+      <div class="header-label">Неисправность</div>
+      <div class="header-label wide">Список услуг</div>
+    </div>
+
+    <div class="body-row">
+      <div class="categories" id="categories">
+        <button class="cat-btn active" data-key="display">Дисплейный модуль</button>
+        <button class="cat-btn" data-key="battery">Аккумулятор и питание</button>
+        <button class="cat-btn" data-key="water">Восстановление после влаги</button>
+        <button class="cat-btn" data-key="sound">Звук и связь</button>
+        <button class="cat-btn" data-key="camera">Камера и датчики</button>
+        <button class="cat-btn" data-key="buttons">Кнопки и корпус</button>
+        <button class="cat-btn" data-key="board">Плата и компонентный ремонт</button>
+        <button class="cat-btn" data-key="software">Программное восстановление</button>
+      </div>
+
+      <div class="services" id="services">
+        <div class="services-list" id="servicesList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = {
+  display: [
+    "Замена дисплейного модуля",
+    "Замена стекла без замены матрицы",
+    "Замена тачскрина"
+  ],
+  battery: [
+    "Замена аккумулятора",
+    "Замена разъёма зарядки (USB-C, Lightning и др.)",
+    "Устранение быстрой разрядки",
+    "Восстановление после перепадов напряжения",
+    "Замена плат питания",
+    "Ремонт цепей питания"
+  ],
+  water: [
+    "Ультразвуковая чистка платы",
+    "Замена окисленных компонентов",
+    "Восстановление после короткого замыкания"
+  ],
+  sound: [
+    "Чистка динамиков от загрязнений",
+    "Замена динамиков и микрофона",
+    "Ремонт/Reball Wi-Fi, Bluetooth",
+    "Ремонт GPS и NFC (для поддерживаемых моделей)",
+    "Устранение проблем с сетью",
+    "Замена антенны",
+    "Reball модема",
+    "Устранение проблем с SIM-картой (для поддерживаемых моделей)"
+  ],
+  camera: [
+    "Замена основной и фронтальной камеры",
+    "Замена стекла камеры",
+    "Замена датчиков (приближения, освещённости и др.)",
+    "Ремонт Face ID / Touch ID (если технически возможно)"
+  ],
+  buttons: [
+    "Замена кнопок (включения, громкости, Home)",
+    "Замена SIM-лотка",
+    "Замена шлейфов",
+    "Восстановление геометрии корпуса",
+    "Замена вибромотора",
+    "Замена корпуса",
+    "Замена разъёма зарядки",
+    "Замена разъёма наушников"
+  ],
+  board: [
+    "Компонентный ремонт материнской платы",
+    "Ремонт и замена контроллеров питания",
+    "Замена микросхем памяти",
+    "Восстановление цепей питания",
+    "Реболлинг BGA-чипов",
+    "Замена аудиокодека",
+    "Reball процессора (в отдельных случаях)",
+    "Увеличение микросхемы памяти"
+  ],
+  software: [
+    "Прошивка и обновление операционной системы",
+    "Восстановление после неудачного обновления",
+    "Восстановление после «цикличной перезагрузки»",
+    "Удаление вирусов",
+    "Настройка устройства",
+    "Перенос и восстановление данных (включая повреждённые платы)"
+  ]
+};
+
+let current = 'display';
+
+function renderServices(key) {
+  const list = document.getElementById('servicesList');
+  list.style.opacity = '0';
+  list.style.transform = 'translateY(4px)';
+  list.style.transition = 'opacity 0.15s ease, transform 0.15s ease';
+
+  setTimeout(() => {
+    list.innerHTML = '';
+    data[key].forEach(text => {
+      const item = document.createElement('div');
+      item.className = 'service-item';
+      item.textContent = text;
+      list.appendChild(item);
+    });
+    list.style.opacity = '1';
+    list.style.transform = 'translateY(0)';
+  }, 150);
+}
+
+document.getElementById('categories').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn || btn.dataset.key === current) return;
+
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  current = btn.dataset.key;
+  renderServices(current);
+});
+
+window.addEventListener('message', function(event) {
+  if (event.origin !== 'https://dr.byte.tilda.ws') return;
+  if (event.data?.type !== 'drbyte-services-start') return;
+
+  const title = document.querySelector('.title');
+  const card = document.querySelector('.card-animate');
+
+  if (!title || !card || title.classList.contains('is-visible')) return;
+
+  title.classList.add('is-visible');
+
+  setTimeout(() => {
+    card.classList.add('is-visible');
+  }, 400);
+
+  setTimeout(() => {
+    renderServices('display');
+  }, 500);
+});
+</script>
+
+<script>
+(function () {
+  function sendHeight() {
+    var wrap = document.querySelector('.section-wrap');
+    if (!wrap) return;
+
+    var bottom = wrap.getBoundingClientRect().bottom + window.scrollY;
+    var paddingBottom = parseFloat(
+      getComputedStyle(document.body).paddingBottom
+    ) || 0;
+
+    var height = Math.ceil(bottom + paddingBottom);
+
+    window.parent.postMessage({
+      type: 'drbyte-services-height',
+      height: height
+    }, '*');
+  }
+
+  function updateHeight() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(sendHeight);
+    });
+  }
+
+  window.addEventListener('load', updateHeight);
+  window.addEventListener('resize', updateHeight);
+
+  var wrap = document.querySelector('.section-wrap');
+
+  if (wrap && window.ResizeObserver) {
+    new ResizeObserver(updateHeight).observe(wrap);
+  }
+
+  var list = document.getElementById('servicesList');
+
+  if (list && window.MutationObserver) {
+    new MutationObserver(updateHeight).observe(list, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  setTimeout(updateHeight, 100);
+  setTimeout(updateHeight, 600);
+  setTimeout(updateHeight, 1200);
+})();
+</script>
+
+</body>
+</html>
