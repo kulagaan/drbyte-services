@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -478,6 +477,17 @@ body {
   opacity: 1;
   transform: scale(1);
 }
+  @media (max-width: 479.98px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  body {
+    display: block;
+  }
+}
 </style>
 </head>
 
@@ -631,10 +641,15 @@ window.addEventListener('message', function(event) {
 <script>
 (function () {
   function sendHeight() {
-    var height = Math.max(
-      document.documentElement.scrollHeight,
-      document.body ? document.body.scrollHeight : 0
-    );
+    var wrap = document.querySelector('.section-wrap');
+    if (!wrap) return;
+
+    var bottom = wrap.getBoundingClientRect().bottom + window.scrollY;
+    var paddingBottom = parseFloat(
+      getComputedStyle(document.body).paddingBottom
+    ) || 0;
+
+    var height = Math.ceil(bottom + paddingBottom);
 
     window.parent.postMessage({
       type: 'drbyte-services-height',
@@ -642,29 +657,35 @@ window.addEventListener('message', function(event) {
     }, '*');
   }
 
-  window.addEventListener('load', sendHeight);
-  window.addEventListener('resize', sendHeight);
-
-  if (window.ResizeObserver) {
-    var observer = new ResizeObserver(sendHeight);
-    observer.observe(document.documentElement);
-    if (document.body) observer.observe(document.body);
-  }
-
-  var target = document.getElementById('servicesList');
-
-  if (target && window.MutationObserver) {
-    new MutationObserver(sendHeight).observe(target, {
-      childList: true,
-      subtree: true,
-      attributes: true
+  function updateHeight() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(sendHeight);
     });
   }
 
-  setTimeout(sendHeight, 100);
-  setTimeout(sendHeight, 600);
-  setTimeout(sendHeight, 1200);
+  window.addEventListener('load', updateHeight);
+  window.addEventListener('resize', updateHeight);
+
+  var wrap = document.querySelector('.section-wrap');
+
+  if (wrap && window.ResizeObserver) {
+    new ResizeObserver(updateHeight).observe(wrap);
+  }
+
+  var list = document.getElementById('servicesList');
+
+  if (list && window.MutationObserver) {
+    new MutationObserver(updateHeight).observe(list, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  setTimeout(updateHeight, 100);
+  setTimeout(updateHeight, 600);
+  setTimeout(updateHeight, 1200);
 })();
+</script>
 </script>
 
 </body>
