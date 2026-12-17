@@ -21,7 +21,7 @@
   body {
     background: transparent;
     font-family: 'Raleway', sans-serif;
-    min-height: 100vh;
+    min-height: 0;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -652,42 +652,51 @@ window.addEventListener('message', function(event) {
 </script>
 
 <script>
-/* Передаём фактическую высоту содержимого родительской странице Tilda.
-   Визуальные стили, размеры и исходные задержки анимаций не меняются. */
 (function () {
   function sendHeight() {
-    var height = Math.max(
-      document.documentElement.scrollHeight,
-      document.body ? document.body.scrollHeight : 0
-    );
+    var wrap = document.querySelector('.section-wrap');
+    if (!wrap) return;
+
+    var bottom = wrap.getBoundingClientRect().bottom + window.scrollY;
+    var paddingBottom = parseFloat(
+      getComputedStyle(document.body).paddingBottom
+    ) || 0;
+
+    var height = Math.ceil(bottom + paddingBottom);
+
     window.parent.postMessage({
       type: 'drbyte-services-height',
       height: height
     }, '*');
   }
 
-  window.addEventListener('load', sendHeight);
-  window.addEventListener('resize', sendHeight);
-
-  if (window.ResizeObserver) {
-    var observer = new ResizeObserver(sendHeight);
-    observer.observe(document.documentElement);
-    if (document.body) observer.observe(document.body);
-  }
-
-  var target = document.getElementById('servicesList');
-  if (target && window.MutationObserver) {
-    new MutationObserver(sendHeight).observe(target, {
-      childList: true,
-      subtree: true,
-      attributes: true
+  function updateHeight() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(sendHeight);
     });
   }
 
-  /* Несколько контрольных отправок после исходной анимации загрузки. */
-  setTimeout(sendHeight, 100);
-  setTimeout(sendHeight, 600);
-  setTimeout(sendHeight, 1200);
+  window.addEventListener('load', updateHeight);
+  window.addEventListener('resize', updateHeight);
+
+  var wrap = document.querySelector('.section-wrap');
+
+  if (wrap && window.ResizeObserver) {
+    new ResizeObserver(updateHeight).observe(wrap);
+  }
+
+  var list = document.getElementById('servicesList');
+
+  if (list && window.MutationObserver) {
+    new MutationObserver(updateHeight).observe(list, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  setTimeout(updateHeight, 100);
+  setTimeout(updateHeight, 600);
+  setTimeout(updateHeight, 1200);
 })();
 </script>
 
