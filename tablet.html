@@ -698,14 +698,13 @@ window.addEventListener('message', function(event) {
 </script>
 
 <script>
-/* Передаём фактическую высоту содержимого родительской странице Tilda.
-   Визуальные стили, размеры и исходные задержки анимаций не меняются. */
 (function () {
   function sendHeight() {
     var height = Math.max(
       document.documentElement.scrollHeight,
       document.body ? document.body.scrollHeight : 0
     );
+
     window.parent.postMessage({
       type: 'drbyte-services-height',
       height: height
@@ -722,6 +721,7 @@ window.addEventListener('message', function(event) {
   }
 
   var target = document.getElementById('servicesList');
+
   if (target && window.MutationObserver) {
     new MutationObserver(sendHeight).observe(target, {
       childList: true,
@@ -730,7 +730,6 @@ window.addEventListener('message', function(event) {
     });
   }
 
-  /* Несколько контрольных отправок после исходной анимации загрузки. */
   setTimeout(sendHeight, 100);
   setTimeout(sendHeight, 600);
   setTimeout(sendHeight, 1200);
